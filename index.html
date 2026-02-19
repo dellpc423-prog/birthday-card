@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/VGP.svg">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>VGP School Birthday Wishes</title>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef3ff;
+      text-align: center;
+    }
+    #card {
+      position: relative;
+      width: 360px;
+      height: 640px;
+      margin: auto;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      background: white;
+    }
+    #bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #studentPhoto {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 4px solid white;
+      object-fit: fill;      /* ⭐ important for auto crop */
+      object-position: center;/* ⭐ keep face center */
+      background: #ccc;
+      overflow: hidden;
+    }
+
+    #text {
+      position: absolute;
+      bottom: 220px;
+      width: 100%;
+      color: rgb(63, 55, 47);
+    }
+    #txt{
+      position: absolute;
+      left: 5px;
+      bottom: 45px;
+      width: 160px;
+      color: rgba(255, 0, 191, 0.63);
+      font-weight:bold;
+    }
+    #tex{
+      position: absolute;
+      left: 5px;
+      width: 160px;
+      font-size: x-large;
+      color: rgb(0, 149, 81);
+    }
+    button {
+      font-size: 22px;      /* text size */
+      padding: 15px 40px;   /* height and width */
+      border-radius: 8px;   /* rounded corners */
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    /* Optional different colors */
+    #generateBtn {
+      background-color: #2196F3;
+      color: white;
+      border: none;
+    }
+
+    #downloadBtn {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🎂 School Birthday Wishes 🎂</h2>
+
+<input id="name" placeholder="Student Name"><br><br>
+<input id="class" placeholder="Class / Section"><br><br>
+<label>Upload Student Photo</label><br><br>
+<input type="file" onchange="loadPhoto(event)"><br><br>
+
+<div id="card">
+  <img id="bg" src="birthday-bg.png">
+  <img id="studentPhoto">
+  <div id="text">
+    <h2 style="font-size:20px;">
+      VGP PHILOMINAL MATRIC SCHOOL<br>
+  <span style="font-size:17px;">WISHES TO 🎉</span>
+  </h2>
+    <h2 id="outName"></h2>
+    <div id="tex">
+      <p id="outClass"></p>
+    </div>
+  </div>
+  <div id="txt">
+    <h2>HAPPY<br>BIRTHDAY</h2>
+  </div>
+</div>
+
+<br>
+<button onclick="generate()" id="generateBtn">Generate</button>
+<br><br>
+<button onclick="download()" id="downloadBtn">Download</button>
+
+<script>
+function loadPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please upload a valid image");
+    return;
+  }
+
+  const img = document.getElementById("studentPhoto");
+  img.src = URL.createObjectURL(file);
+}
+
+function generate(){
+  document.getElementById("outName").innerText =
+    document.getElementById("name").value;
+
+  document.getElementById("outClass").innerText =
+    "Std: " + document.getElementById("class").value;
+}
+
+function download() {
+  const node = document.getElementById("card");
+
+  htmlToImage.toPng(node, {
+    pixelRatio: 3,      // ⭐ HD quality (2 = good, 3 = very sharp)
+    quality: 1,
+    backgroundColor: "#ffffff"
+  })
+  .then(function(dataUrl) {
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = "birthday-HD.png";
+    a.click();
+  })
+  .catch(function(error) {
+    console.error("Download failed:", error);
+    alert("Download failed. Try again.");
+  });
+}
+</script>
+
+
+</body>
+</html>
